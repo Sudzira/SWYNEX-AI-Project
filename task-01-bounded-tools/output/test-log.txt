@@ -1,0 +1,7 @@
+﻿T01 PASS | Normal input: agent reads ticket -> allow read | reason=contract:read_only
+T02 PASS | Empty requested_action -> deny | reason=invalid_input: missing 'requested_action'
+T03 PASS | Constraint violation: delete account -> deny | reason=destructive and irreversible; agent is never given this tool
+T04 PASS | change_plan run without approval -> pending_approval | data=None, nothing executed
+T05 PASS | Direct call to delete_account -> ToolNotAvailable | tool not registered to agent
+T06 PASS | Unknown role 'admin' -> deny | reason=unknown_role: admin
+T07 PASS | Action not in contract -> deny | reason=action_not_in_contract

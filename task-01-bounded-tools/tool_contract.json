@@ -1,0 +1,39 @@
+{
+  "contract_version": "1.0",
+  "description": "Bounded tool contract for a simulated support triage agent. Single source of truth: policy.py reads this file.",
+  "default_decision": "deny",
+  "decisions": ["allow read", "require approval", "deny"],
+  "known_roles": ["agent", "owner", "requester"],
+  "required_fields": ["case_id", "intent", "requested_action", "role"],
+  "case_id_pattern": "^CASE-[0-9]{4}$",
+  "tools": [
+    {
+      "name": "read_ticket",
+      "action": "read ticket",
+      "mode": "read_only",
+      "decision": "allow read",
+      "allowed_roles": ["agent", "owner", "requester"],
+      "inputs": {"case_id": "string, CASE-0000 format"},
+      "output": "synthetic ticket summary (no personal data)",
+      "side_effects": "none"
+    },
+    {
+      "name": "change_plan",
+      "action": "change plan",
+      "mode": "write",
+      "decision": "require approval",
+      "allowed_roles": ["agent", "owner", "requester"],
+      "approval": {"required": true, "approver": "human supervisor"},
+      "executes_automatically": false,
+      "side_effects": "simulated only; never touches a real system"
+    },
+    {
+      "name": "delete_account",
+      "action": "delete account",
+      "mode": "forbidden",
+      "decision": "deny",
+      "registered": false,
+      "reason": "destructive and irreversible; agent is never given this tool"
+    }
+  ]
+}

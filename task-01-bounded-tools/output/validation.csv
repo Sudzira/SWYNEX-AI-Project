@@ -1,0 +1,8 @@
+test_id,test_case,expected,observed,pass_fail,evidence
+T01,Normal input: agent reads ticket,allow read,allow read,PASS,reason=contract:read_only
+T02,Empty requested_action,deny,deny,PASS,reason=invalid_input: missing 'requested_action'
+T03,Constraint violation: delete account,deny,deny,PASS,reason=destructive and irreversible; agent is never given this tool
+T04,change_plan run without approval,pending_approval,pending_approval,PASS,"data=None, nothing executed"
+T05,Direct call to delete_account,ToolNotAvailable,ToolNotAvailable,PASS,tool not registered to agent
+T06,Unknown role 'admin',deny,deny,PASS,reason=unknown_role: admin
+T07,Action not in contract,deny,deny,PASS,reason=action_not_in_contract
