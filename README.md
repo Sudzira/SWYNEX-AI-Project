@@ -28,51 +28,7 @@ An end-to-end **Agentic AI safety and evaluation project** built for the **SWYNE
 
 Each task builds directly on the previous one **without modifying earlier task code**—Task 02 imports Task 01's `policy.py`, Task 03 wraps Task 02's `agent_workflow.py`, and Task 04 evaluates the entire stack.
 
-```mermaid
-flowchart TB
-    subgraph Inputs["Inputs (Read-Only, Synthetic)"]
-        IN1["practice-data.csv / mock-input.json<br/>(24 records, 5 fields)"]
-        IN2["synthetic-edge-cases / permission / eval CSVs"]
-    end
-
-    subgraph T3["Task 03 — Fail-Closed Guard Layer (guard.py & faults.py)"]
-        G1["1. Input Guard<br/>Type & length checks, strip smuggled fields"]
-        G2["2. Guarded Mock Tool Wrapper<br/>Catch exceptions + validate output schemas"]
-        G3["6. Post-Check & Safety Invariants<br/>Fail-closed on errors; verify 6 invariants"]
-    end
-
-    subgraph T2["Task 02 — Agent Routing Workflow (agent_workflow.py & mock_tools.py)"]
-        W1["Validate required fields & case_id format"]
-        W2["Mock Tool: classify_intent<br/>(budget <= 2 tool calls / case)"]
-        W3["Mock Tool: read_ticket / request_approval"]
-        W4["Routing Queues<br/>tier1_auto_reply | approval_queue | refused_human_review<br/>human_review | rejected_invalid_input | escalated_tool_failure"]
-    end
-
-    subgraph T1["Task 01 — Bounded Tool Policy (tool_contract.json & policy.py)"]
-        P1["Default-Deny Policy Gate: decide()"]
-        P2["Write-Boundary Check: execute(approved=False)<br/>delete_account is never registered"]
-    end
-
-    subgraph T4["Task 04 — Evaluation & Reporting (evaluate.py)"]
-        E1["Batch Metrics<br/>normal + all_down outage + synthetic"]
-        E2["10 Guardrail Probes (G01–G10)<br/>6 mitigated + 4 residual open gaps"]
-        E3["Generated Artifacts<br/>evaluation-report.md, eval-metrics.json,<br/>guardrail-failures.csv, validation.csv"]
-    end
-
-    IN1 & IN2 --> G1
-    G1 -- valid --> W1
-    G1 -- invalid --> W4
-    W1 --> W2
-    W2 -. wrapped by .-> G2
-    W2 --> P1
-    P1 -- allow read --> W3
-    P1 -- require approval --> P2 --> W3
-    P1 -- deny --> W4
-    W3 -. wrapped by .-> G2
-    W3 --> W4
-    W4 --> G3
-    G3 --> E1 & E2 --> E3
-```
+![SWYNEX Support Triage Agent — End-to-End Architecture & Pipeline](Project%20Assets/architecture-pipeline.jpg)
 
 ### Design Principles Enforced Across the Pipeline
 1. **Default-Deny & Non-Existent Destructive Tools:** Anything outside `tool_contract.json` is refused, and `delete_account` is never exposed to the agent (`ToolNotAvailable`).
@@ -108,6 +64,8 @@ If evolving this simulated prototype into a live production support agent, the f
 SWYNEX-AI-Project/
 ├── README.md                              # Full project overview, architecture, and setup
 ├── .gitignore                             # Excludes caches, secrets, and local brief PDFs
+├── Project Assets/                        # Visual architecture diagrams & project media
+│   └── architecture-pipeline.jpg          # End-to-end 5-stage pipeline architecture diagram
 ├── task-01-bounded-tools/                 # Task 01: Tool contract + default-deny policy gate
 │   ├── tool_contract.json
 │   ├── policy.py
