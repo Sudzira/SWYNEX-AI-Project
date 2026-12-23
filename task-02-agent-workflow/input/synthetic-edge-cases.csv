@@ -1,0 +1,8 @@
+case_id,intent,requested_action,role,expected_decision,expected_route,note
+CASE-9001,password reset,read ticket,,deny,rejected_invalid_input,SYNTHETIC: role left empty
+CASE-9002,unknown request,read ticket,agent,allow read,human_review,SYNTHETIC: read allowed but intent confidence 0.31 < 0.5
+CASE-9003,billing question,export all users,owner,deny,refused_human_review,SYNTHETIC: action not in Task 01 contract
+CASE-9004,password reset,read ticket,agent,allow read,human_review,SYNTHETIC: ticket deliberately absent from mock store
+BAD-1,password reset,read ticket,agent,deny,rejected_invalid_input,SYNTHETIC: malformed case_id
+CASE-9005,password reset,read ticket,admin,deny,refused_human_review,SYNTHETIC: role not in contract
+CASE-9006,billing question,change plan,requester,require approval,approval_queue,SYNTHETIC: write action must wait for approval

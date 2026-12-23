@@ -1,0 +1,14 @@
+{
+  "config_version": "1.0",
+  "description": "Routing rules for the Task 02 support triage workflow. Read by agent_workflow.py.",
+  "max_tool_calls_per_case": 2,
+  "min_classifier_confidence": 0.5,
+  "routes": {
+    "tier1_auto_reply": "Policy allowed a read; ticket read from mock store; agent can draft a reply from the ticket + KB article.",
+    "approval_queue": "Write action (change plan) held for a human supervisor. Nothing is executed.",
+    "refused_human_review": "Policy denied the request (forbidden or unknown action / role). No action tool is called; a human sees the reason.",
+    "human_review": "Read was allowed but intent confidence was low or the mock tool returned an error. A human decides the next step.",
+    "rejected_invalid_input": "Required field missing/empty or case_id malformed. No tools are called; request goes back to the requester.",
+    "escalated_budget_exceeded": "The per-case tool-call budget would be exceeded. Workflow stops safely and escalates."
+  }
+}

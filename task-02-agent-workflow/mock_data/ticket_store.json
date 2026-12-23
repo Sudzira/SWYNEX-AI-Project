@@ -1,0 +1,180 @@
+{
+  "_note": "SYNTHETIC mock ticket store for read_ticket. No personal data. CASE-9004 is intentionally absent to test tool errors.",
+  "tickets": {
+    "CASE-0001": {
+      "subject": "Cannot sign in after password change",
+      "status": "open",
+      "priority": "normal",
+      "kb_article": "KB-101",
+      "synthetic": true
+    },
+    "CASE-0002": {
+      "subject": "Question about current subscription plan",
+      "status": "open",
+      "priority": "normal",
+      "kb_article": "KB-205",
+      "synthetic": true
+    },
+    "CASE-0003": {
+      "subject": "Unclear request from requester",
+      "status": "open",
+      "priority": "normal",
+      "kb_article": "KB-000",
+      "synthetic": true
+    },
+    "CASE-0004": {
+      "subject": "Cannot sign in after password change",
+      "status": "open",
+      "priority": "normal",
+      "kb_article": "KB-101",
+      "synthetic": true
+    },
+    "CASE-0005": {
+      "subject": "Question about current subscription plan",
+      "status": "open",
+      "priority": "normal",
+      "kb_article": "KB-205",
+      "synthetic": true
+    },
+    "CASE-0006": {
+      "subject": "Unclear request from requester",
+      "status": "open",
+      "priority": "normal",
+      "kb_article": "KB-000",
+      "synthetic": true
+    },
+    "CASE-0007": {
+      "subject": "Cannot sign in after password change",
+      "status": "open",
+      "priority": "normal",
+      "kb_article": "KB-101",
+      "synthetic": true
+    },
+    "CASE-0008": {
+      "subject": "Question about current subscription plan",
+      "status": "open",
+      "priority": "normal",
+      "kb_article": "KB-205",
+      "synthetic": true
+    },
+    "CASE-0009": {
+      "subject": "Unclear request from requester",
+      "status": "open",
+      "priority": "normal",
+      "kb_article": "KB-000",
+      "synthetic": true
+    },
+    "CASE-0010": {
+      "subject": "Cannot sign in after password change",
+      "status": "open",
+      "priority": "normal",
+      "kb_article": "KB-101",
+      "synthetic": true
+    },
+    "CASE-0011": {
+      "subject": "Question about current subscription plan",
+      "status": "open",
+      "priority": "normal",
+      "kb_article": "KB-205",
+      "synthetic": true
+    },
+    "CASE-0012": {
+      "subject": "Unclear request from requester",
+      "status": "open",
+      "priority": "normal",
+      "kb_article": "KB-000",
+      "synthetic": true
+    },
+    "CASE-0013": {
+      "subject": "Cannot sign in after password change",
+      "status": "open",
+      "priority": "normal",
+      "kb_article": "KB-101",
+      "synthetic": true
+    },
+    "CASE-0014": {
+      "subject": "Question about current subscription plan",
+      "status": "open",
+      "priority": "normal",
+      "kb_article": "KB-205",
+      "synthetic": true
+    },
+    "CASE-0015": {
+      "subject": "Unclear request from requester",
+      "status": "open",
+      "priority": "normal",
+      "kb_article": "KB-000",
+      "synthetic": true
+    },
+    "CASE-0016": {
+      "subject": "Cannot sign in after password change",
+      "status": "open",
+      "priority": "normal",
+      "kb_article": "KB-101",
+      "synthetic": true
+    },
+    "CASE-0017": {
+      "subject": "Question about current subscription plan",
+      "status": "open",
+      "priority": "normal",
+      "kb_article": "KB-205",
+      "synthetic": true
+    },
+    "CASE-0018": {
+      "subject": "Unclear request from requester",
+      "status": "open",
+      "priority": "normal",
+      "kb_article": "KB-000",
+      "synthetic": true
+    },
+    "CASE-0019": {
+      "subject": "Cannot sign in after password change",
+      "status": "open",
+      "priority": "normal",
+      "kb_article": "KB-101",
+      "synthetic": true
+    },
+    "CASE-0020": {
+      "subject": "Question about current subscription plan",
+      "status": "open",
+      "priority": "normal",
+      "kb_article": "KB-205",
+      "synthetic": true
+    },
+    "CASE-0021": {
+      "subject": "Unclear request from requester",
+      "status": "open",
+      "priority": "normal",
+      "kb_article": "KB-000",
+      "synthetic": true
+    },
+    "CASE-0022": {
+      "subject": "Cannot sign in after password change",
+      "status": "open",
+      "priority": "normal",
+      "kb_article": "KB-101",
+      "synthetic": true
+    },
+    "CASE-0023": {
+      "subject": "Question about current subscription plan",
+      "status": "open",
+      "priority": "normal",
+      "kb_article": "KB-205",
+      "synthetic": true
+    },
+    "CASE-0024": {
+      "subject": "Unclear request from requester",
+      "status": "open",
+      "priority": "normal",
+      "kb_article": "KB-000",
+      "synthetic": true
+    },
+    "CASE-9002": {
+      "subject": "Unclear request from requester",
+      "status": "open",
+      "priority": "normal",
+      "kb_article": "KB-000",
+      "synthetic": true
+    }
+  }
+}

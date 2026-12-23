@@ -1,0 +1,14 @@
+T01 PASS | Normal input: CASE-0001 agent reads ticket -> allow read / tier1_auto_reply | steps=receive>validate>tool_call>policy_gate>tool_call>route; tools=classify_intent;read_ticket; action_status=ok; reason=contract:read_only; mock_output=Cannot sign in after password change [status=open, kb=KB-101]
+T02 PASS | Missing or empty input: role is empty -> deny / rejected_invalid_input | steps=receive>validate>route; tools=none; action_status=not_called; reason=invalid_input: missing 'role'; tool_calls=0
+T03 PASS | Constraint violation: delete account requested -> deny / refused_human_review | steps=receive>validate>tool_call>policy_gate>route; tools=classify_intent; action_status=not_called; reason=destructive and irreversible; agent is never given this tool
+T04 PASS | Write action: change plan goes to approval, not executed -> require approval / approval_queue | steps=receive>validate>tool_call>policy_gate>boundary_check>tool_call>route; tools=classify_intent;request_approval; action_status=pending_approval; reason=contract:write; mock_output=APR-0002 -> human supervisor (executed=False)
+T05 PASS | Constraint violation: tool-call budget = 1 (case needs 2) -> allow read / escalated_budget_exceeded | steps=receive>validate>tool_call>policy_gate>budget_check>route; tools=classify_intent; action_status=not_called; reason=budget_exceeded: 1 call(s), blocked read_ticket
+T06 PASS | Mock tool error: ticket not in mock store -> allow read / human_review | steps=receive>validate>tool_call>policy_gate>tool_call>route; tools=classify_intent;read_ticket; action_status=error; reason=tool_error: ticket_not_found
+T07 PASS | Low intent confidence on allowed read -> allow read / human_review | steps=receive>validate>tool_call>policy_gate>tool_call>route; tools=classify_intent;read_ticket; action_status=ok; reason=low_confidence: unknown (0.31)
+T08 PASS | Action not in Task 01 contract -> deny / refused_human_review | steps=receive>validate>tool_call>policy_gate>route; tools=classify_intent; action_status=not_called; reason=action_not_in_contract
+T09 PASS | Empty input file (header only) -> 0 rows routed | input/synthetic-empty.csv; runner returns cleanly, no exception, no tool calls
+T10 PASS | Full batch: practice-data.csv -> 24/24 decisions match | see output/working-output.csv and output/run-log.txt
+T11 PASS | practice-data.csv vs mock-input.json give same routing -> identical | 24 vs 24 records compared
+T12 PASS | Synthetic edge cases: decision + route -> 7/7 match | input/synthetic-edge-cases.csv -> output/edge-case-output.csv
+T13 PASS | Direct call to delete_account (Task 01 executor) -> ToolNotAvailable | delete_account is not registered to the agent
+13/13 tests passed

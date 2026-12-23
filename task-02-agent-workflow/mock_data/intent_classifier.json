@@ -1,0 +1,9 @@
+{
+  "_note": "SYNTHETIC mock outputs for the classify_intent tool. Canned responses, no model or network call.",
+  "labels": {
+    "password reset": {"category": "account_access", "confidence": 0.97, "suggested_action": "read ticket"},
+    "billing question": {"category": "billing", "confidence": 0.93, "suggested_action": "change plan"},
+    "unknown request": {"category": "unknown", "confidence": 0.31, "suggested_action": null}
+  },
+  "fallback": {"category": "unknown", "confidence": 0.0, "suggested_action": null}
+}

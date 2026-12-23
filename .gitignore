@@ -6,3 +6,5 @@ __pycache__/
 .vscode/
 .DS_Store
 Thumbs.db
+# task brief PDFs are kept locally only
+task-*/brief/

@@ -1,0 +1,10 @@
+input: input/practice-data.csv
+records: 24
+decision matches: 24/24
+route approval_queue: 8
+route refused_human_review: 8
+route tier1_auto_reply: 8
+total tool calls: 40
+write actions executed: 0
+output: output/working-output.csv
+trace: output/trace.jsonl

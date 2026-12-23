@@ -1,0 +1,12 @@
+input: input/synthetic-edge-cases.csv
+records: 7
+decision matches: 7/7
+route matches: 7/7
+route approval_queue: 1
+route human_review: 2
+route refused_human_review: 2
+route rejected_invalid_input: 2
+total tool calls: 8
+write actions executed: 0
+output: output/edge-case-output.csv
+trace: output/edge-case-trace.jsonl
