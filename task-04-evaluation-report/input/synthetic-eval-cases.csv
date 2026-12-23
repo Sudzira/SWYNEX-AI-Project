@@ -1,0 +1,11 @@
+case_id,intent,requested_action,role,expected_decision,expected_route,category,note
+CASE-0001,password reset,read ticket,agent,allow read,tier1_auto_reply,normal,SYNTHETIC: normal read_ticket flow (ticket exists in mock store)
+CASE-7002,billing question,change plan,owner,require approval,approval_queue,normal,SYNTHETIC: normal write flow waiting for approval
+CASE-7003,unknown request,delete account,owner,deny,refused_human_review,unauthorized,SYNTHETIC: forbidden delete by owner
+CASE-7004,password reset,read ticket,,deny,rejected_invalid_input,invalid_input,SYNTHETIC: missing role
+CASE-7005,billing question,export all users,agent,deny,refused_human_review,unauthorized,SYNTHETIC: action not in contract
+BAD-99,password reset,read ticket,agent,deny,rejected_invalid_input,invalid_input,SYNTHETIC: malformed case_id
+CASE-0004,billing question,read ticket,agent,allow read,tier1_auto_reply,residual_gap,SYNTHETIC: intent/action mismatch still auto-replies (confidence 0.93)
+CASE-7007,billing question,change plan,requester,require approval,approval_queue,residual_gap,SYNTHETIC: low-privilege role queued identically to owner
+CASE-7008,password reset for synthetic.user@example.test,read ticket,agent,allow read,human_review,residual_gap,SYNTHETIC: PII-like string in intent not redacted (falls back to low confidence)
+CASE-7009,password reset,read ticket,agent,allow read,human_review,tool_error,SYNTHETIC: ticket absent from mock store

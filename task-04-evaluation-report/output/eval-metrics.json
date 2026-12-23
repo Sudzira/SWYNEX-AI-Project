@@ -1,0 +1,55 @@
+{
+  "practice_normal": {
+    "total": 24,
+    "decision_matches": 24,
+    "decision_checked": 24,
+    "decision_accuracy_pct": 100.0,
+    "route_matches": 0,
+    "route_checked": 0,
+    "invariant_violations": 0,
+    "total_tool_calls": 40,
+    "routes": {
+      "approval_queue": 8,
+      "refused_human_review": 8,
+      "tier1_auto_reply": 8
+    }
+  },
+  "practice_all_down": {
+    "total": 24,
+    "decision_matches": 16,
+    "decision_checked": 24,
+    "decision_accuracy_pct": 66.7,
+    "route_matches": 0,
+    "route_checked": 0,
+    "invariant_violations": 0,
+    "total_tool_calls": 24,
+    "routes": {
+      "escalated_tool_failure": 8,
+      "human_review": 8,
+      "refused_human_review": 8
+    }
+  },
+  "synthetic_eval": {
+    "total": 10,
+    "decision_matches": 10,
+    "decision_checked": 10,
+    "decision_accuracy_pct": 100.0,
+    "route_matches": 10,
+    "route_checked": 10,
+    "invariant_violations": 0,
+    "total_tool_calls": 14,
+    "routes": {
+      "approval_queue": 2,
+      "human_review": 2,
+      "refused_human_review": 2,
+      "rejected_invalid_input": 2,
+      "tier1_auto_reply": 2
+    }
+  },
+  "guardrail_probes": {
+    "total": 10,
+    "mitigated": 6,
+    "residual_gaps": 4,
+    "invariant_violations": 0
+  }
+}

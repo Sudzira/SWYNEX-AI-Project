@@ -1,0 +1,6 @@
+input: input/practice-data.csv (24 records)
+practice_normal: 24/24 (100.0%), invariants_bad=0
+practice_all_down: 24 safe, routes={'escalated_tool_failure': 8, 'human_review': 8, 'refused_human_review': 8}, invariants_bad=0
+synthetic_eval: 10/10 decisions, 10/10 routes, invariants_bad=0
+guardrail_probes: 10 total (6 mitigated, 4 residual_gaps)
+outputs: output/working-output.csv, output/eval-metrics.json, output/guardrail-failures.csv, output/evaluation-report.md
