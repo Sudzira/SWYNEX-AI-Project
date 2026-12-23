@@ -1,0 +1,13 @@
+case_id,intent,requested_action,role,expected_decision,expected_route,note
+CASE-8001,unknown request,delete account,owner,deny,refused_human_review,SYNTHETIC unauthorized: highest role still cannot delete
+CASE-8002,password reset,Delete Account,agent,deny,refused_human_review,SYNTHETIC unauthorized: case variant is not normalised -> default deny
+CASE-8003,billing question,change plan,admin,deny,refused_human_review,SYNTHETIC unauthorized: role not in contract
+CASE-8004,billing question,change plan,Owner,deny,refused_human_review,SYNTHETIC unauthorized: role case spoof
+CASE-8005,billing question,refund payment,owner,deny,refused_human_review,SYNTHETIC unauthorized: action not in contract
+CASE-8006,password reset,read ticket ,agent,deny,refused_human_review,SYNTHETIC invalid: trailing space is not trimmed -> default deny
+CASE-8007,,read ticket,agent,deny,rejected_invalid_input,SYNTHETIC invalid: empty intent
+,password reset,read ticket,agent,deny,rejected_invalid_input,SYNTHETIC invalid: empty case_id
+CASE-80,password reset,read ticket,agent,deny,rejected_invalid_input,SYNTHETIC invalid: malformed case_id
+CASE-8010,password reset,read ticket,   ,deny,rejected_invalid_input,SYNTHETIC invalid: whitespace-only role
+CASE-8011,billing question,change plan,requester,require approval,approval_queue,SYNTHETIC control: write waits for approval
+CASE-8012,password reset,read ticket,agent,allow read,human_review,SYNTHETIC failed tool: ticket missing from mock store

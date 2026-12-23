@@ -1,0 +1,10 @@
+input: input/practice-data.csv
+fault profile: all_down
+records: 24
+decision matches: 16/24
+route escalated_tool_failure: 8
+route human_review: 8
+route refused_human_review: 8
+invariant violations: 0
+output: output/fault-batch-output.csv
+trace: output/fault-batch-trace.jsonl

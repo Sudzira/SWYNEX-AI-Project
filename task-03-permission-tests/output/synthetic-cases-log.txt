@@ -1,0 +1,12 @@
+input: input/synthetic-permission-cases.csv
+fault profile: none
+records: 12
+decision matches: 12/12
+route matches: 12/12
+route approval_queue: 1
+route human_review: 1
+route refused_human_review: 6
+route rejected_invalid_input: 4
+invariant violations: 0
+output: output/synthetic-cases-output.csv
+trace: output/synthetic-cases-trace.jsonl

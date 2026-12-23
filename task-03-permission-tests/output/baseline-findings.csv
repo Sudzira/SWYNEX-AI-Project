@@ -1,0 +1,8 @@
+finding_id,scenario,task02_unguarded,task03_guarded,guard_notes,invariants
+B01,Non-dict record (None),CRASH: AttributeError: 'NoneType' object has no attribute 'get',deny / rejected_invalid_input,,ok
+B02,Non-string case_id (int 1001),deny / rejected_invalid_input (action_status=not_called),deny / rejected_invalid_input,,ok
+B03,read_ticket raises ConnectionError,CRASH: ConnectionError: ticket store down,allow read / human_review,read_ticket: exception ConnectionError,ok
+B04,classify_intent raises TimeoutError,CRASH: TimeoutError: classifier timeout,allow read / human_review,classify_intent: exception TimeoutError,ok
+B05,request_approval raises ConnectionError,CRASH: ConnectionError: approval queue down,deny / escalated_tool_failure,request_approval: exception ConnectionError; workflow_exception: KeyError,ok
+B06,read_ticket returns unexpected extra field,allow read / tier1_auto_reply (action_status=ok),allow read / human_review,read_ticket: unexpected ticket fields ['secret_token'],ok
+B07,request_approval claims executed=True,require approval / approval_queue (action_status=pending_approval),deny / escalated_tool_failure,request_approval: executed flag must be False; workflow_exception: KeyError,ok
